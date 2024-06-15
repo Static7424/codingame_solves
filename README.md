@@ -19,7 +19,7 @@ Profile: [Static7424](https://www.codingame.com/profile/aa1b1f15aed409ffdf1f8977
     │   └── unary
     │
     ├── medium_puzzles
-    │   └── <>
+    │   └── there_is_no_spoon_episode_1
     │
     ├── hard_puzzles
     └── └── <>
@@ -29,6 +29,8 @@ Profile: [Static7424](https://www.codingame.com/profile/aa1b1f15aed409ffdf1f8977
 In order to test these solves, `pytest` has been used for instant feedback.
 
 To install `pytest`, run `pip install pytest` from your terminal.
+
+Please note that these tests may not reflect the functionality of tests within Codingame.
 
 ## Running the Tests
 
