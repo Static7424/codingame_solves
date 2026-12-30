@@ -1,5 +1,8 @@
+"""Solve the CodinGame puzzle Unary."""
 
-def main(message: str) -> str:
+
+def unary(*, message: str) -> str:
+    """Encode an ASCII message as blocks of zeros."""
     bin_list = []
     output_string = ""
 
@@ -21,9 +24,12 @@ def main(message: str) -> str:
 
     return output_string[1:]
 
-# TO PRINT TO CONSOLE
 
-# message = input()
+def main() -> int:
+    message = input()
+    print(unary(message=message))
+    return 0
 
-# result = main(message)
-# print(result)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
