@@ -1,16 +1,13 @@
-import sys
-import math
 
 def main(n: int, pis: list) -> int:
     pis.sort()
     d = pis[1] - pis[0]
-    
+
     for i, h in enumerate(pis):
         if (i == len(pis) - 1):
             continue
         else:
-            if (pis[i + 1] - pis[i] < d):
-                d = pis[i + 1] - pis[i]
+            d = min(d, pis[i + 1] - h)
 
     return d
 

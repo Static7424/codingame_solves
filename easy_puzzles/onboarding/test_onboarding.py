@@ -1,5 +1,4 @@
 import pytest
-
 from onboarding import main
 
 test_cases = [
@@ -44,11 +43,12 @@ test_cases = [
     }
 ]
 
-@pytest.mark.parametrize("case", test_cases, ids = [case["name"] for case in test_cases])
+
+@pytest.mark.parametrize("case", test_cases, ids=[case["name"] for case in test_cases])
 def test_cases_run(case):
     captured_output = []
     input = case["input"]
-    
+
     for threat in input["threats"]:
         if (threat.count(' ') == 1):
             enemy_1, dist_1 = threat.split()
@@ -59,5 +59,5 @@ def test_cases_run(case):
         dist_2 = int(dist_2[:-1])
         output = main(enemy_1, dist_1, enemy_2, dist_2)
         captured_output.append(output)
-    
-    assert(captured_output == case["expected_value"])
+
+    assert (captured_output == case["expected_value"])

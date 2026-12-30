@@ -1,5 +1,4 @@
 import pytest
-
 from ascii_art import main
 
 test_cases = [
@@ -149,7 +148,8 @@ test_cases = [
     }
 ]
 
-@pytest.mark.parametrize("case", test_cases, ids = [case["name"] for case in test_cases])
+
+@pytest.mark.parametrize("case", test_cases, ids=[case["name"] for case in test_cases])
 def test_cases_run(case):
     input = case["input"]
     output = main(input['l'], input['h'], input['t'], input["alphabet"])

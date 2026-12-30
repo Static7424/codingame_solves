@@ -1,5 +1,3 @@
-import sys
-import math
 
 def main(light_x: int, light_y: int, current_tx: int, current_ty: int) -> tuple:
 

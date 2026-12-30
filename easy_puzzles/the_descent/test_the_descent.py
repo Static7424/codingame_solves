@@ -1,5 +1,4 @@
 import pytest
-
 from the_descent import main
 
 test_cases = [
@@ -117,7 +116,8 @@ test_cases = [
     }
 ]
 
-@pytest.mark.parametrize("case", test_cases, ids = [case["name"] for case in test_cases])
+
+@pytest.mark.parametrize("case", test_cases, ids=[case["name"] for case in test_cases])
 def test_cases_run(case):
     live_input = []
     mountain_heights = []
@@ -125,13 +125,13 @@ def test_cases_run(case):
     mountain_boosts = []
     captured_output = []
     initial_input = case["input"]
-    
+
     live_input = list(initial_input.values())
     for value in live_input:
         mountain_heights.append(value[0])
         mountain_damage.append(value[1])
         mountain_boosts.append(value[2])
-    
+
     while (mountain_heights != [0, 0, 0, 0, 0, 0, 0, 0]):
         output = main(mountain_heights)
         captured_output.append(output)
@@ -142,5 +142,5 @@ def test_cases_run(case):
             if (mountain_boosts[output] == 1):
                 mountain_damage[output] += 2
         print(mountain_heights)
-    
+
     assert (captured_output == case["expected_value"])
