@@ -1,5 +1,3 @@
-import sys
-import math
 
 def main(enemy_1: str, dist_1: int, enemy_2: str, dist_2: int) -> str:
     if (dist_1 < dist_2):

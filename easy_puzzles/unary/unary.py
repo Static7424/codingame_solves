@@ -1,5 +1,3 @@
-import sys
-import math
 
 def main(message: str) -> str:
     bin_list = []

@@ -1,5 +1,4 @@
 import pytest
-
 from power_of_thor_episode_1 import main
 
 test_cases = [
@@ -51,16 +50,19 @@ test_cases = [
     }
 ]
 
-@pytest.mark.parametrize("case", test_cases, ids = [case["name"] for case in test_cases])
+
+@pytest.mark.parametrize("case", test_cases, ids=[case["name"] for case in test_cases])
 def test_cases_run(case):
     captured_output = []
     input = case["input"]
-    
-    output, current_tx, current_ty = main(input["light_x"], input["light_y"], input["initial_tx"], input["initial_ty"])
+
+    output, current_tx, current_ty = main(
+        input["light_x"], input["light_y"], input["initial_tx"], input["initial_ty"])
     captured_output.append(output)
-    
+
     while (current_tx != input["light_x"] or current_ty != input["light_y"]):
-        output, current_tx, current_ty = main(input["light_x"], input["light_y"], current_tx, current_ty)
+        output, current_tx, current_ty = main(
+            input["light_x"], input["light_y"], current_tx, current_ty)
         captured_output.append(output)
-        
+
     assert (captured_output == case["expected_value"])
