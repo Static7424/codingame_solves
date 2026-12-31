@@ -1,22 +1,23 @@
 """Solve the CodinGame puzzle Horse-racing Duals."""
 
 
-def horse_racing_duals(*, n: int, pis: list[int]) -> int:
-    """Find the smallest difference in strength between any two of the n horses."""
+def horse_racing_duals(*, horse_count: int, strengths: list[int]) -> int:
+    """Find the smallest difference in strength between any two horses."""
 
-    sorted_pis = sorted(pis)
-    d = sorted_pis[1] - sorted_pis[0]
+    sorted_strengths = sorted(strengths)
+    smallest_difference = sorted_strengths[1] - sorted_strengths[0]
 
-    for i in range(n - 1):
-        d = min(d, sorted_pis[i + 1] - sorted_pis[i])
+    for i in range(horse_count - 1):
+        difference = sorted_strengths[i + 1] - sorted_strengths[i]
+        smallest_difference = min(smallest_difference, difference)
 
-    return d
+    return smallest_difference
 
 
 def main() -> int:
-    n = int(input())
-    pis = [int(input()) for _ in range(n)]
-    print(horse_racing_duals(n=n, pis=pis))
+    horse_count = int(input())
+    strengths = [int(input()) for _ in range(horse_count)]
+    print(horse_racing_duals(horse_count=horse_count, strengths=strengths))
     return 0
 
 

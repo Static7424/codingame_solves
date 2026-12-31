@@ -20,30 +20,30 @@ class HorseRacingDualsCase:
     """The strengths of some horses and the smallest difference between two of them."""
 
     expected: int
-    n: int
+    horse_count: int
     name: str
-    pis: list[int]
+    strengths: list[int]
 
 
 MANY_HORSES = __read_many_horses()
 HORSE_RACING_DUALS_CASES = [
     HorseRacingDualsCase(
         expected=1,
-        n=3,
+        horse_count=3,
         name="Simple case",
-        pis=[5, 8, 9],
+        strengths=[5, 8, 9],
     ),
     HorseRacingDualsCase(
         expected=1,
-        n=10,
+        horse_count=10,
         name="Horses in any order",
-        pis=[5, 15, 17, 3, 8, 11, 28, 6, 55, 7],
+        strengths=[5, 15, 17, 3, 8, 11, 28, 6, 55, 7],
     ),
     HorseRacingDualsCase(
         expected=47,
-        n=MANY_HORSES[0],
+        horse_count=MANY_HORSES[0],
         name="Many horses",
-        pis=MANY_HORSES[1:],
+        strengths=MANY_HORSES[1:],
     ),
 ]
 
@@ -53,4 +53,5 @@ class TestHorseRacingDuals:
 
     @pytest.mark.parametrize("case", argvalues=HORSE_RACING_DUALS_CASES, ids=[case.name for case in HORSE_RACING_DUALS_CASES])
     def test_matches_expected(self, case: HorseRacingDualsCase) -> None:
-        assert horse_racing_duals(n=case.n, pis=case.pis) == case.expected
+        assert horse_racing_duals(horse_count=case.horse_count,
+                                  strengths=case.strengths) == case.expected

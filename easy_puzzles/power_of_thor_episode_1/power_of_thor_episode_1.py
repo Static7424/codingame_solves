@@ -1,35 +1,36 @@
 """Solve the CodinGame puzzle Power of Thor - Episode 1."""
 
 
-def power_of_thor_episode_1(*, current_tx: int, current_ty: int, light_x: int, light_y: int) -> tuple[str, int, int]:
+def power_of_thor_episode_1(*, light_x: int, light_y: int, thor_x: int, thor_y: int) -> tuple[str, int, int]:
     """Pick Thor's next move towards the light and return it with his new position."""
 
     move_direction = ""
 
-    if (current_ty > light_y and current_ty > 0):
+    if (thor_y > light_y and thor_y > 0):
         move_direction = move_direction + "N"
-        current_ty = current_ty - 1
-    elif (current_ty < light_y and current_ty < 17):
+        thor_y = thor_y - 1
+    elif (thor_y < light_y and thor_y < 17):
         move_direction = move_direction + "S"
-        current_ty = current_ty + 1
-    if (current_tx > light_x and current_tx > 0):
+        thor_y = thor_y + 1
+    if (thor_x > light_x and thor_x > 0):
         move_direction = move_direction + "W"
-        current_tx = current_tx - 1
-    elif (current_tx < light_x and current_tx < 39):
+        thor_x = thor_x - 1
+    elif (thor_x < light_x and thor_x < 39):
         move_direction = move_direction + "E"
-        current_tx = current_tx + 1
+        thor_x = thor_x + 1
 
-    return move_direction, current_tx, current_ty
+    return move_direction, thor_x, thor_y
 
 
 def main() -> int:
-    light_x, light_y, current_tx, current_ty = [int(i) for i in input().split()]
+    light_x, light_y, thor_x, thor_y = [
+        int(coordinate) for coordinate in input().split()]
     # CodinGame stops the program when the game ends
     while (True):
         # Each turn starts with the number of turns left, which the solution does not need
         input()
-        move_direction, current_tx, current_ty = power_of_thor_episode_1(
-            current_tx=current_tx, current_ty=current_ty, light_x=light_x, light_y=light_y)
+        move_direction, thor_x, thor_y = power_of_thor_episode_1(
+            light_x=light_x, light_y=light_y, thor_x=thor_x, thor_y=thor_y)
         print(move_direction)
 
 
