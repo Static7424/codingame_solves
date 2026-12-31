@@ -18,8 +18,9 @@ Profile: [Static7424](https://www.codingame.com/profile/aa1b1f15aed409ffdf1f8977
 │   ├── temperatures
 │   ├── the_descent
 │   └── unary
-└── medium_puzzles
-    └── there_is_no_spoon_episode_1
+├── medium_puzzles
+│   └── there_is_no_spoon_episode_1
+└── scripts
 ```
 
 Each puzzle folder holds the puzzle's description, its solution and its tests.
@@ -57,3 +58,17 @@ For example:
 ```shell
 uv run pytest easy_puzzles/unary
 ```
+
+## Checking Against CodinGame
+
+This compares every test case and puzzle README with the CodinGame website and lists any differences. It never runs a solution there.
+
+```shell
+uv run python scripts/check_against_codingame.py
+```
+
+- It uses addresses CodinGame does not document, so it can stop working without warning
+- For the READMEs, it compares words, numbers and signs such as `≤` but not punctuation, images or ASCII art
+- For `onboarding`, it compares the ship names but not the distances or turn order, which only exist while the game runs
+- For `power_of_thor_episode_1` and `there_is_no_spoon_episode_1`, it compares the inputs but CodinGame provides no expected outputs
+- When you add a puzzle, add its input layout to `_matches_input` in the script
