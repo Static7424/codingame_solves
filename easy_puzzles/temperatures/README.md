@@ -6,6 +6,8 @@ In this exercise, you have to analyze records of temperature to find the closest
 
 ![image_1](https://code.codingame.com/fileservlet?id=2553414341796)
 
+Sample temperatures
+
 Here, -1 is the closest to 0.
 
 ## Rules
