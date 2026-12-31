@@ -10,13 +10,13 @@ The goal is to find, when they exist, the horizontal and vertical neighbours of 
 
 To do this, you must find each (x1,y1) coordinates containing a node, and display the (x2,y2) coordinates of the next node to the right, and the (x3,y3) coordinates of the next node to the bottom within the grid.
 
-If a neighbour does not exist, you must output the coordinates (-1,-1) instead of (x2,y2) and/or (x3,y3).
+If a neighbour does not exist, you must output the coordinates `-1 -1` instead of (x2,y2) and/or (x3,y3).
 
 You lose if:
-- you give an incorrect neighbour for a node.
-- you give the neighbours for an empty cell.
-- you compute the same node twice.
-- you forget to compute the neighbours of a node.
+- You give an incorrect neighbour for a node
+- You give the neighbours for an empty cell
+- You compute the same node twice
+- You forget to compute the neighbours of a node
 
 ### Victory Conditions
 
@@ -61,8 +61,8 @@ Do not forget to execute the tests from the "Test cases" window.
 Warning: the tests provided are similar to the validation tests used to compute the final score but remain different. This is a hardcoding prevention mechanism. Hardcoded solutions will not get any points.
 
 Regarding the viewer, note that:
-- A debug mode is available from the settings panel (the dented wheel).
-- You can zoom/unzoom with the mouse wheel and move using drag'n drop (useful for large grids).
+- A debug mode is available from the settings panel (the dented wheel)
+- You can zoom/unzoom with the mouse wheel and move using drag'n drop (useful for large grids)
 
 ## Game Input
 
@@ -81,17 +81,17 @@ Next `height` lines: A string `line` containing `width` characters. A dot . repr
 One line per node. Six integers on each line: `x1 y1 x2 y2 x3 y3`.
 
 Where:
-- (`x1`,`y1`) the coordinates of a node.
-- (`x2`,`y2`) the coordinates of the closest neighbour on the right of the node.
-- (`x3`,`y3`) the coordinates of the closest bottom neighbour.
+- (`x1`,`y1`) the coordinates of a node
+- (`x2`,`y2`) the coordinates of the closest neighbour on the right of the node
+- (`x3`,`y3`) the coordinates of the closest bottom neighbour
 
-If there is no neighbour, the coordinates should be (-1,-1).
+If there is no neighbour, the coordinates should be `-1 -1`.
 
 ### Constraints
 
 0 < `width` ≤ 30
 
-0 < `height` ≤ 18
+0 < `height` ≤ 30
 
 0 ≤ `x1` < `width`
 
