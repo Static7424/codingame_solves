@@ -3,8 +3,8 @@
 
 def ascii_art(*, height: int, provided_alphabet: list[str], text: str, width: int) -> list[str]:
     """Draw text with the provided ASCII art letters, where any other character becomes a question mark."""
-    alphabet_length = 27
 
+    alphabet_length = 27
     alphabet = {}
     letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ?"
     letter_mapping = {letter: index for index, letter in enumerate(letters)}

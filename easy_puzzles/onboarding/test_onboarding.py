@@ -1,5 +1,6 @@
 """Tests for the CodinGame puzzle Onboarding."""
 
+
 from dataclasses import dataclass
 
 import pytest

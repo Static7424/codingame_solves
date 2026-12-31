@@ -1,5 +1,6 @@
 """Tests for the CodinGame puzzle There is No Spoon - Episode 1."""
 
+
 from dataclasses import dataclass
 
 import pytest

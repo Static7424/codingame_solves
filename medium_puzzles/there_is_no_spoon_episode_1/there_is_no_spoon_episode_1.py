@@ -3,6 +3,7 @@
 
 def there_is_no_spoon_episode_1(*, height: int, lines: list[str], width: int) -> list[str]:
     """List each node's coordinates with its nearest right and bottom neighbours, using -1 -1 for a missing one."""
+
     node_cords = []
     results = []
 

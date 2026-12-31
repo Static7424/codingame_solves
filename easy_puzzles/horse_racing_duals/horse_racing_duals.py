@@ -3,6 +3,7 @@
 
 def horse_racing_duals(*, n: int, pis: list[int]) -> int:
     """Find the smallest difference in strength between any two of the n horses."""
+
     sorted_pis = sorted(pis)
     d = sorted_pis[1] - sorted_pis[0]
 

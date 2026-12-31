@@ -1,5 +1,6 @@
 """Tests for the CodinGame puzzle Power of Thor - Episode 1."""
 
+
 from dataclasses import dataclass
 
 import pytest
