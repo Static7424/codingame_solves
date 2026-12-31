@@ -3,6 +3,7 @@
 
 def onboarding(*, dist_1: int, dist_2: int, enemy_1: str, enemy_2: str) -> str:
     """Pick the closest enemy, or the second one when both are equally close."""
+
     if (dist_1 < dist_2):
         return enemy_1
     else:

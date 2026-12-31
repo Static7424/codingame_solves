@@ -1,5 +1,6 @@
 """Tests for the CodinGame puzzle Horse-racing Duals."""
 
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from horse_racing_duals import horse_racing_duals
 
 def __read_many_horses() -> list[int]:
     """Read CodinGame's input for "Many horses", which is the number of horses then each strength."""
+
     path = Path(__file__).parent / "data" / "many_horses.txt"
     return [int(line) for line in path.read_text().splitlines()]
 

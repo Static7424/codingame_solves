@@ -3,6 +3,7 @@
 
 def temperatures(*, n: int, readings: str) -> int:
     """Find the temperature closest to zero, preferring the positive one in a tie."""
+
     split_readings = readings.split()
     closest_to_zero = 0 if (n == 0) else int(split_readings[0])
 

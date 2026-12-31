@@ -3,6 +3,7 @@
 
 def power_of_thor_episode_1(*, current_tx: int, current_ty: int, light_x: int, light_y: int) -> tuple[str, int, int]:
     """Pick Thor's next move towards the light and return it with his new position."""
+
     move_direction = ""
 
     if (current_ty > light_y and current_ty > 0):

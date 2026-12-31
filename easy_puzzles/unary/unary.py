@@ -3,6 +3,7 @@
 
 def unary(*, message: str) -> str:
     """Encode an ASCII message as blocks of zeros."""
+
     bin_list = []
     output_string = ""
 

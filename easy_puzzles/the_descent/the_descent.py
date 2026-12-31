@@ -3,6 +3,7 @@
 
 def the_descent(*, mountains: list[int]) -> int:
     """Find the index of the highest mountain."""
+
     highest_mountain_index = 0
 
     for index, mountain in enumerate(mountains):
