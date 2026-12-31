@@ -44,10 +44,15 @@ def _check_puzzle(*, folder: Path) -> list[str]:
 
     site_puzzle = _fetch_puzzle(puzzle=folder.name)
     problems = [
-        *check_cases(cases=_load_cases(folder=folder),
-                     puzzle=folder.name, site_cases=site_puzzle.cases),
-        *check_readme(readme=(folder / "README.md").read_text(),
-                      statement=site_puzzle.statement),
+        *check_cases(
+            cases=_load_cases(folder=folder),
+            puzzle=folder.name,
+            site_cases=site_puzzle.cases,
+        ),
+        *check_readme(
+            readme=(folder / "README.md").read_text(),
+            statement=site_puzzle.statement,
+        ),
     ]
     return [f"{folder.name}: {problem}" for problem in problems]
 
@@ -67,10 +72,15 @@ def _fetch_puzzle(*, puzzle: str) -> SitePuzzle:
     """Read a puzzle from an anonymous CodinGame session without running any code in it."""
 
     try:
-        session = _post(body=[None, puzzle.replace("_", "-"), False],
-                        service="Puzzle/generateSessionFromPuzzlePrettyId")
-        question = _post(body=[
-                         session["handle"]], service="TestSession/startTestSession")["currentQuestion"]["question"]
+        session = _post(
+            body=[None, puzzle.replace("_", "-"), False],
+            service="Puzzle/generateSessionFromPuzzlePrettyId",
+        )
+        test_session = _post(
+            body=[session["handle"]],
+            service="TestSession/startTestSession",
+        )
+        question = test_session["currentQuestion"]["question"]
         cases = [
             SiteCase(
                 input_text=_download(request=urllib.request.Request(
@@ -100,32 +110,44 @@ def _load_cases(*, folder: Path) -> list:
     return getattr(importlib.import_module(f"test_{folder.name}"), f"{folder.name.upper()}_CASES")
 
 
-def _matches_input(*, case: object, puzzle: str, site_input: str) -> bool:
-    """Compare a case's input with the website's, which holds only the starting setup of a game-loop puzzle."""
+def _matches_input(*, fields: dict, puzzle: str, site_input: str) -> bool:
+    """Compare a case's fields with the website's input, which holds only the starting setup of a game-loop puzzle."""
 
     site_lines = site_input.rstrip("\n").split("\n")
 
     if (puzzle == "ascii_art"):
-        values = [case.width, case.height, case.text, *case.provided_alphabet]
+        values = [
+            fields["width"],
+            fields["height"],
+            fields["text"],
+            *fields["provided_alphabet"],
+        ]
     elif (puzzle == "horse_racing_duals"):
-        values = [case.horse_count, *case.strengths]
+        values = [fields["horse_count"], *fields["strengths"]]
     elif (puzzle == "onboarding"):
         # Each line after the first starts with a ship's name and each ship is shot once
-        return sorted(line.split()[0] for line in site_lines[1:]) == sorted(case.expected)
+        site_ships = [line.split()[0] for line in site_lines[1:]]
+        return sorted(site_ships) == sorted(fields["expected"])
     elif (puzzle == "power_of_thor_episode_1"):
         _, _, light_x, light_y, _, thor_x, thor_y = [
             int(number) for number in site_input.split()]
-        return (light_x, light_y, thor_x, thor_y) == (case.light_x, case.light_y, case.initial_thor_x, case.initial_thor_y)
+        return [light_x, light_y, thor_x, thor_y] == [
+            fields["light_x"],
+            fields["light_y"],
+            fields["initial_thor_x"],
+            fields["initial_thor_y"],
+        ]
     elif (puzzle == "temperatures"):
-        values = [case.reading_count, case.readings]
+        values = [fields["reading_count"], fields["readings"]]
     elif (puzzle == "the_descent"):
-        return _play_descent(shots=case.expected, site_lines=site_lines) == case.turns
+        turns = _play_descent(shots=fields["expected"], site_lines=site_lines)
+        return turns == fields["turns"]
     elif (puzzle == "there_is_no_spoon_episode_1"):
-        if (case.height != len(site_lines)) or (case.width != len(site_lines[0])):
+        if (fields["height"] != len(site_lines)) or (fields["width"] != len(site_lines[0])):
             return False
-        values = case.lines
+        values = fields["lines"]
     elif (puzzle == "unary"):
-        values = [case.message]
+        values = [fields["message"]]
     else:
         raise NotImplementedError(
             f"Add the input layout of {puzzle!r} to _matches_input")
@@ -151,7 +173,10 @@ def _post(*, body: list, service: str) -> dict:
     """Call one of the services CodinGame's own pages use, which are not documented."""
 
     request = urllib.request.Request(
-        f"{SERVICES_URL}{service}", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        f"{SERVICES_URL}{service}",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
     return json.loads(_download(request=request))
 
 
@@ -188,7 +213,7 @@ def check_cases(*, cases: list, puzzle: str, site_cases: list[SiteCase]) -> list
     problems = []
 
     for case, site_case in zip(cases, site_cases, strict=True):
-        if not (_matches_input(case=case, puzzle=puzzle, site_input=site_case.input_text)):
+        if not (_matches_input(fields=vars(case), puzzle=puzzle, site_input=site_case.input_text)):
             problems.append(f"the input of {case.name!r} differs")
         expected = case.expected if (isinstance(case.expected, list)) else [
             case.expected]

@@ -1,4 +1,5 @@
 {
+	"cSpell.words": ["Codin"],
 	"files.exclude": {
 		"**/.pytest_cache": true,
 		"**/.ruff_cache": true,

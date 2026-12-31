@@ -53,5 +53,7 @@ class TestHorseRacingDuals:
 
     @pytest.mark.parametrize("case", argvalues=HORSE_RACING_DUALS_CASES, ids=[case.name for case in HORSE_RACING_DUALS_CASES])
     def test_matches_expected(self, case: HorseRacingDualsCase) -> None:
-        assert horse_racing_duals(horse_count=case.horse_count,
-                                  strengths=case.strengths) == case.expected
+        assert horse_racing_duals(
+            horse_count=case.horse_count,
+            strengths=case.strengths,
+        ) == case.expected

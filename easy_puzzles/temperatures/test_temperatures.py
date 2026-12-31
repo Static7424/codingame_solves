@@ -62,5 +62,7 @@ class TestTemperatures:
 
     @pytest.mark.parametrize("case", argvalues=TEMPERATURES_CASES, ids=[case.name for case in TEMPERATURES_CASES])
     def test_matches_expected(self, case: TemperaturesCase) -> None:
-        assert temperatures(reading_count=case.reading_count,
-                            readings=case.readings) == case.expected
+        assert temperatures(
+            reading_count=case.reading_count,
+            readings=case.readings,
+        ) == case.expected

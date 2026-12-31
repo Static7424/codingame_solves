@@ -170,4 +170,7 @@ class TestThereIsNoSpoonEpisode1:
     @pytest.mark.parametrize("case", argvalues=THERE_IS_NO_SPOON_EPISODE_1_CASES, ids=[case.name for case in THERE_IS_NO_SPOON_EPISODE_1_CASES])
     def test_matches_expected(self, case: ThereIsNoSpoonEpisode1Case) -> None:
         assert there_is_no_spoon_episode_1(
-            height=case.height, lines=case.lines, width=case.width) == case.expected
+            height=case.height,
+            lines=case.lines,
+            width=case.width,
+        ) == case.expected

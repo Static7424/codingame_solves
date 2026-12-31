@@ -52,43 +52,60 @@ CHECK_CASES_CASES = [
         expected=[],
         name="Same case",
         puzzle="unary",
-        site_cases=[SiteCase(input_text="C\n", name="Character C",
-                             output_text="0 0\n")],
+        site_cases=[
+            SiteCase(input_text="C\n", name="Character C", output_text="0 0\n"),
+        ],
     ),
     CheckCasesCase(
         cases=[MessageCase(expected="0 0", message="C", name="Single character")],
         expected=["the cases are ['Single character'] but CodinGame has ['Character C']"],
         name="Renamed case",
         puzzle="unary",
-        site_cases=[SiteCase(input_text="C\n", name="Character C",
-                             output_text="0 0\n")],
+        site_cases=[
+            SiteCase(input_text="C\n", name="Character C", output_text="0 0\n"),
+        ],
     ),
     CheckCasesCase(
         cases=[MessageCase(expected="0 0", message="C", name="Character C")],
-        expected=["the input of 'Character C' differs",
-                  "the expected output of 'Character C' differs"],
+        expected=[
+            "the input of 'Character C' differs",
+            "the expected output of 'Character C' differs",
+        ],
         name="Changed input and output",
         puzzle="unary",
-        site_cases=[SiteCase(input_text="D\n", name="Character C",
-                             output_text="0 00\n")],
+        site_cases=[
+            SiteCase(input_text="D\n", name="Character C", output_text="0 00\n"),
+        ],
     ),
     CheckCasesCase(
-        cases=[MountainCase(expected=[1, 0, 1], name="Two mountains",
-                            turns=[[3, 5], [3, 2], [0, 2]])],
+        cases=[
+            MountainCase(
+                expected=[1, 0, 1],
+                name="Two mountains",
+                turns=[[3, 5], [3, 2], [0, 2]],
+            ),
+        ],
         expected=[],
         name="Same turns",
         puzzle="the_descent",
-        site_cases=[SiteCase(input_text="10\n3\n3 2\n",
-                             name="Two mountains", output_text="")],
+        site_cases=[
+            SiteCase(input_text="10\n3\n3 2\n", name="Two mountains", output_text=""),
+        ],
     ),
     CheckCasesCase(
-        cases=[MountainCase(expected=[1, 0, 1], name="Two mountains",
-                            turns=[[3, 5], [3, 1], [0, 1]])],
+        cases=[
+            MountainCase(
+                expected=[1, 0, 1],
+                name="Two mountains",
+                turns=[[3, 5], [3, 1], [0, 1]],
+            ),
+        ],
         expected=["the input of 'Two mountains' differs"],
         name="Changed turns",
         puzzle="the_descent",
-        site_cases=[SiteCase(input_text="10\n3\n3 2\n",
-                             name="Two mountains", output_text="")],
+        site_cases=[
+            SiteCase(input_text="10\n3\n3 2\n", name="Two mountains", output_text=""),
+        ],
     ),
 ]
 CHECK_README_CASES = [
@@ -118,8 +135,11 @@ class TestCheckCases:
 
     @pytest.mark.parametrize("case", argvalues=CHECK_CASES_CASES, ids=[case.name for case in CHECK_CASES_CASES])
     def test_matches_expected(self, case: CheckCasesCase) -> None:
-        assert check_cases(cases=case.cases, puzzle=case.puzzle,
-                           site_cases=case.site_cases) == case.expected
+        assert check_cases(
+            cases=case.cases,
+            puzzle=case.puzzle,
+            site_cases=case.site_cases,
+        ) == case.expected
 
 
 class TestCheckReadme:
@@ -127,5 +147,7 @@ class TestCheckReadme:
 
     @pytest.mark.parametrize("case", argvalues=CHECK_README_CASES, ids=[case.name for case in CHECK_README_CASES])
     def test_matches_expected(self, case: CheckReadmeCase) -> None:
-        assert check_readme(readme=case.readme,
-                            statement=case.statement) == case.expected
+        assert check_readme(
+            readme=case.readme,
+            statement=case.statement,
+        ) == case.expected
