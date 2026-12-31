@@ -44,10 +44,15 @@ def _check_puzzle(*, folder: Path) -> list[str]:
 
     site_puzzle = _fetch_puzzle(puzzle=folder.name)
     problems = [
-        *check_cases(cases=_load_cases(folder=folder),
-                     puzzle=folder.name, site_cases=site_puzzle.cases),
-        *check_readme(readme=(folder / "README.md").read_text(),
-                      statement=site_puzzle.statement),
+        *check_cases(
+            cases=_load_cases(folder=folder),
+            puzzle=folder.name,
+            site_cases=site_puzzle.cases,
+        ),
+        *check_readme(
+            readme=(folder / "README.md").read_text(),
+            statement=site_puzzle.statement,
+        ),
     ]
     return [f"{folder.name}: {problem}" for problem in problems]
 
@@ -67,10 +72,15 @@ def _fetch_puzzle(*, puzzle: str) -> SitePuzzle:
     """Read a puzzle from an anonymous CodinGame session without running any code in it."""
 
     try:
-        session = _post(body=[None, puzzle.replace("_", "-"), False],
-                        service="Puzzle/generateSessionFromPuzzlePrettyId")
-        question = _post(body=[
-                         session["handle"]], service="TestSession/startTestSession")["currentQuestion"]["question"]
+        session = _post(
+            body=[None, puzzle.replace("_", "-"), False],
+            service="Puzzle/generateSessionFromPuzzlePrettyId",
+        )
+        test_session = _post(
+            body=[session["handle"]],
+            service="TestSession/startTestSession",
+        )
+        question = test_session["currentQuestion"]["question"]
         cases = [
             SiteCase(
                 input_text=_download(request=urllib.request.Request(
@@ -151,7 +161,10 @@ def _post(*, body: list, service: str) -> dict:
     """Call one of the services CodinGame's own pages use, which are not documented."""
 
     request = urllib.request.Request(
-        f"{SERVICES_URL}{service}", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        f"{SERVICES_URL}{service}",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
     return json.loads(_download(request=request))
 
 
