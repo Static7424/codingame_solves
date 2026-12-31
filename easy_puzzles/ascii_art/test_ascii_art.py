@@ -138,5 +138,9 @@ class TestAsciiArt:
 
     @pytest.mark.parametrize("case", argvalues=ASCII_ART_CASES, ids=[case.name for case in ASCII_ART_CASES])
     def test_matches_expected(self, case: AsciiArtCase) -> None:
-        assert ascii_art(height=case.height, provided_alphabet=case.provided_alphabet,
-                         text=case.text, width=case.width) == case.expected
+        assert ascii_art(
+            height=case.height,
+            provided_alphabet=case.provided_alphabet,
+            text=case.text,
+            width=case.width,
+        ) == case.expected
