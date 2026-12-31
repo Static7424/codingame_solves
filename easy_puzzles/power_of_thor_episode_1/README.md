@@ -6,7 +6,7 @@ Your program must allow Thor to reach the light of power.
 
 ## Rules
 
-Thor moves on a map which is 40 wide by 18 high. Note that the coordinates (X and Y) start at the top left! This means the most top left cell has coordinates "X=0,Y=0" and the most bottom right one has the coordinates "X=39,Y=17".
+Thor moves on a map which is 40 wide by 18 high. Note that the coordinates (X and Y) start at the top left! This means the most top left cell has the coordinates "X=0,Y=0" and the most bottom right one has the coordinates "X=39,Y=17".
 
 Once the program starts you are given:
 - The variable `lightX`: the X position of the light of power that Thor must reach
@@ -37,15 +37,13 @@ You win when Thor reaches the light of power.
 
 Thor moves outside the map.
 
-### Game Play
-
-#### Initial Phase
+### Initial Phase
 
 Thor starts on the map at position (3, 6). The light is at position (3, 8).
 
 ![image_2](https://files.codingame.com/codingame/ragnarok/thor0.png)
 
-#### Round 1
+### Round 1
 
 Action `S`: Thor moves towards south.
 
@@ -53,7 +51,7 @@ New position is (3, 7).
 
 ![image_3](https://files.codingame.com/codingame/ragnarok/demo1.png)
 
-#### Round 2
+### Round 2
 
 Action `S`: Thor moves towards south.
 
@@ -81,7 +79,7 @@ Line 1: the number of remaining moves for Thor to reach the light of power: `rem
 
 ### Output for a Game Round
 
-A single line providing the move to be made `N`, `NE`, `E`, `SE`, `S`, `SW`, `W` or `NW`.
+A single line providing the move to be made `N`, `NE`, `E`, `SE`, `S`, `SW`, `W` ou `NW`.
 
 ### Constraints
 
@@ -101,4 +99,4 @@ The final battle of Ragnarök, the twilight of the gods is approaching. You inca
 
 Thor was wounded during a previous battle against Fenrir, the wolf-god. During the battle, Loki took advantage of the general confusion and used his magic to annihilate the magical powers of Thor's hammer, Mjöllnir, by separating it from his soul: the light of power.
 
-Thor, who now feels very weak, must find and reach the light of power, as fast as possible, since it is the only thing which can restore his and Mjöllnir's powers.
+Thor, who now feels very weak, must find and reach the light of power, as fast as possible, since it is the only thing which can restore his and Mjollnir's powers.
