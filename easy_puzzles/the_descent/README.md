@@ -10,7 +10,7 @@ At the start of each game turn, you are given the height of the 8 mountains from
 
 By the end of the game turn, you must fire on the highest mountain by outputting its index (from 0 to 7).
 
-Firing on a mountain will only destroy part of it, reducing it's height. Your ship descends after each pass.
+Firing on a mountain will only destroy part of it, reducing its height. Your ship descends after each pass.
 
 ### Victory Conditions
 
@@ -18,8 +18,8 @@ You win if you destroy every mountain.
 
 ### Lose Conditions
 
-- Your ship crashes into a mountain.
-- You provide incorrect output or your program times out.
+- Your ship crashes into a mountain
+- You provide incorrect output or your program times out
 
 ## Note
 
