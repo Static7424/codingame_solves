@@ -1,5 +1,8 @@
+"""Solve the CodinGame puzzle There is No Spoon - Episode 1."""
 
-def main(width: int, height: int, lines: list) -> list:
+
+def there_is_no_spoon_episode_1(*, height: int, lines: list[str], width: int) -> list[str]:
+    """List each node's coordinates with its nearest right and bottom neighbours, using -1 -1 for a missing one."""
     node_cords = []
     results = []
 
@@ -42,15 +45,15 @@ def main(width: int, height: int, lines: list) -> list:
 
     return results
 
-# TO PRINT TO CONSOLE
 
-# lines = []
+def main() -> int:
+    width = int(input())
+    height = int(input())
+    lines = [input() for _ in range(height)]
+    for line in there_is_no_spoon_episode_1(height=height, lines=lines, width=width):
+        print(line)
+    return 0
 
-# width = int(input())
-# height = int(input())
-# for i in range(height):
-#     lines.append(input())
 
-# result = main(width, height, lines)
-# for line in result:
-#     print(line)
+if __name__ == "__main__":
+    raise SystemExit(main())
