@@ -3,7 +3,8 @@ name = "codingame_solves"
 version = "0.1.0"
 description = "A collection of my CodinGame solves"
 readme = "README.md"
-requires-python = ">=3.15"
+# CodinGame runs Python 3.11, so newer syntax would fail in its console
+requires-python = "==3.11.*"
 dependencies = []
 
 [dependency-groups]
