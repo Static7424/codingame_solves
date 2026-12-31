@@ -1,6 +1,7 @@
 # Ignore cache files
 
 **/.pytest_cache
+**/.ruff_cache
 **/__pycache__
 
 # Ignore the virtual environment
