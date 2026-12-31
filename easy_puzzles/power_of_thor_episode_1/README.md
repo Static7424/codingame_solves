@@ -9,10 +9,10 @@ Your program must allow Thor to reach the light of power.
 Thor moves on a map which is 40 wide by 18 high. Note that the coordinates (X and Y) start at the top left! This means the most top left cell has coordinates "X=0,Y=0" and the most bottom right one has the coordinates "X=39,Y=17".
 
 Once the program starts you are given:
-- the variable `lightX`: the X position of the light of power that Thor must reach.
-- the variable `lightY`: the Y position of the light of power that Thor must reach.
-- the variable `initialTX`: the starting X position of Thor.
-- the variable `initialTY`: the starting Y position of Thor.
+- The variable `lightX`: the X position of the light of power that Thor must reach
+- The variable `lightY`: the Y position of the light of power that Thor must reach
+- The variable `initialTX`: the starting X position of Thor
+- The variable `initialTY`: the starting Y position of Thor
 
 At the end of the game turn, you must output the direction in which you want Thor to go among:
 
@@ -85,19 +85,19 @@ A single line providing the move to be made `N`, `NE`, `E`, `SE`, `S`, `SW`, `W`
 
 ### Constraints
 
-0 < `lightX` < 40
+0 ≤ `lightX` < 40
 
-0 < `lightY` < 18
+0 ≤ `lightY` < 18
 
-0 < `initialTX` < 40
+0 ≤ `initialTX` < 40
 
-0 < `initialTY` < 18
+0 ≤ `initialTY` < 18
 
 Response time for a game round ≤ 100ms
 
 ## Synopsis
 
-The final battle of Ragnarök, the twilight of the gods is approaching. You incarnate Thor who is participating in his final battle against all the forces of evil, led by Loki, Thor's wizard brother.
+The final battle of Ragnarök, the twilight of the gods is approaching. You incarnate Thor who is participating in this final battle against all the forces of evil, led by Loki, Thor's wizard brother.
 
 Thor was wounded during a previous battle against Fenrir, the wolf-god. During the battle, Loki took advantage of the general confusion and used his magic to annihilate the magical powers of Thor's hammer, Mjöllnir, by separating it from his soul: the light of power.
 
