@@ -1,22 +1,25 @@
+"""Solve the CodinGame puzzle Temperatures."""
 
-def main(n: int, temperatures: str) -> int:
-    split_temperatures = temperatures.split()
-    if (n == 0):
-        closest_to_zero = 0
-    else:
-        closest_to_zero = int(split_temperatures[0])
 
-    for i in split_temperatures:
+def temperatures(*, n: int, readings: str) -> int:
+    """Find the temperature closest to zero, preferring the positive one in a tie."""
+    split_readings = readings.split()
+    closest_to_zero = 0 if (n == 0) else int(split_readings[0])
+
+    for i in split_readings:
         t = int(i)
         if (abs(t) < abs(closest_to_zero)) or (abs(t) == abs(closest_to_zero) and t > 0 and closest_to_zero < 0):
             closest_to_zero = t
 
     return closest_to_zero
 
-# TO PRINT TO CONSOLE
 
-# n = int(input())
-# temperatures = input()
+def main() -> int:
+    n = int(input())
+    readings = input()
+    print(temperatures(n=n, readings=readings))
+    return 0
 
-# result = main(n, temperatures)
-# print(result)
+
+if __name__ == "__main__":
+    raise SystemExit(main())
