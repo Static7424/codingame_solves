@@ -1,45 +1,59 @@
-# Codingame Solves
+# CodinGame Solves
 
 ## Description
 
-A collection of my codingame solves (https://www.codingame.com/)
+A collection of my [CodinGame](https://www.codingame.com/) solves
 
 Profile: [Static7424](https://www.codingame.com/profile/aa1b1f15aed409ffdf1f8977249b69c21221406)
 
 ## Folder Structure
 
-    .
-    ├── easy_puzzles
-    │   ├── ascii_art
-    │   ├── horse_racing_duals
-    │   ├── onboarding
-    │   ├── power_of_thor_episode_1
-    │   ├── temperatures
-    │   ├── the_descent
-    │   └── unary
-    │
-    ├── medium_puzzles
-    │   └── there_is_no_spoon_episode_1
-    │
-    ├── hard_puzzles
-    └── └── <>
+```text
+.
+├── easy_puzzles
+│   ├── ascii_art
+│   ├── horse_racing_duals
+│   ├── onboarding
+│   ├── power_of_thor_episode_1
+│   ├── temperatures
+│   ├── the_descent
+│   └── unary
+└── medium_puzzles
+    └── there_is_no_spoon_episode_1
+```
+
+Each puzzle folder holds the puzzle's description, its solution and its tests.
+
+## Running a Solution on CodinGame
+
+Copy the whole solution file, such as `easy_puzzles/unary/unary.py`, into the CodinGame console with Python 3 selected.
 
 ## Initial Setup
 
-In order to test these solves, `pytest` has been used for instant feedback.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then install the project's Python version and packages from the repo's root folder:
 
-To install `pytest`, run `pip install pytest` from your terminal.
-
-Please note that these tests may not reflect the functionality of tests within Codingame.
+```shell
+uv sync
+```
 
 ## Running the Tests
 
-To run the test cases for a given challenge:
+The tests use the same names, inputs and expected outputs as the test cases on CodinGame. Run them from the repo's root folder.
 
-#### 1. Change Directory into the Challenge
+### Every Puzzle
 
-`cd <difficulty-directory>/<challenge-name>`
+```shell
+uv run pytest
+```
 
-#### 2. Run Pytest
+### One Puzzle
 
-`python -m pytest`
+```shell
+uv run pytest [difficulty]_puzzles/[puzzle_name]
+```
+
+For example:
+
+```shell
+uv run pytest easy_puzzles/unary
+```
