@@ -4,19 +4,19 @@
 
 The game is played on a rectangular grid with a given size. Some cells contain power nodes. The rest of the cells are empty.
 
-The goal is to find, when they exist, the horizontal and vertical neighbours of each node.
+The goal is to find, when they exist, the horizontal and vertical neighbors of each node.
 
 ## Rules
 
 To do this, you must find each (x1,y1) coordinates containing a node, and display the (x2,y2) coordinates of the next node to the right, and the (x3,y3) coordinates of the next node to the bottom within the grid.
 
-If a neighbour does not exist, you must output the coordinates `-1 -1` instead of (x2,y2) and/or (x3,y3).
+If a neighbor does not exist, you must output the coordinates `-1 -1` instead of (x2,y2) and/or (x3,y3).
 
 You lose if:
-- You give an incorrect neighbour for a node
-- You give the neighbours for an empty cell
+- You give an incorrect neighbor for a node
+- You give the neighbors for an empty cell
 - You compute the same node twice
-- You forget to compute the neighbours of a node
+- You forget to compute the neighbors of a node
 
 ### Victory Conditions
 
@@ -24,31 +24,28 @@ You win when all nodes have been correctly displayed.
 
 ### Example
 
-#### Initial Phase
-
 In this example, there are three nodes in a 2 by 2 grid. The cell at (1,1) is empty.
+
+```
+00
+0.
+```
 
 ![image_1](https://cdn-games.codingame.com/no-spoon-game/example/0.png)
 
-#### Round 1
-
-The node at (0,0) has two neighbours.
+The node at (0,0) has 2 neighbors.
 
 `0 0 1 0 0 1`
 
 ![image_2](https://cdn-games.codingame.com/no-spoon-game/example/1.png)
 
-#### Round 2
-
-The node at (1,0) has no neighbours.
+The node at (1,0) has no neighbors.
 
 `1 0 -1 -1 -1 -1`
 
 ![image_3](https://cdn-games.codingame.com/no-spoon-game/example/2.png)
 
-#### Round 3
-
-The node at (0,1) has no neighbours.
+The node at (0,1) has no neighbors.
 
 `0 1 -1 -1 -1 -1`
 
@@ -56,9 +53,9 @@ The node at (0,1) has no neighbours.
 
 ## Note
 
-Do not forget to execute the tests from the "Test cases" window.
+Don't forget to run the tests by launching them from the "Test cases" window.
 
-Warning: the tests provided are similar to the validation tests used to compute the final score but remain different. This is a hardcoding prevention mechanism. Hardcoded solutions will not get any points.
+Warning: the tests provided are similar to the validation tests used to compute the final score but remain different. This is a hardcoding prevention mechanism. Harcoded solutions will not get any points.
 
 Regarding the viewer, note that:
 - A debug mode is available from the settings panel (the dented wheel)
@@ -82,10 +79,10 @@ One line per node. Six integers on each line: `x1 y1 x2 y2 x3 y3`.
 
 Where:
 - (`x1`,`y1`) the coordinates of a node
-- (`x2`,`y2`) the coordinates of the closest neighbour on the right of the node
-- (`x3`,`y3`) the coordinates of the closest bottom neighbour
+- (`x2`,`y2`) the coordinates of the closest neighbor on the right of the node
+- (`x3`,`y3`) the coordinates of the closest bottom neighbor
 
-If there is no neighbour, the coordinates should be `-1 -1`.
+If there is no neighbor, the coordinates should be `-1 -1`.
 
 ### Constraints
 
@@ -101,6 +98,6 @@ If there is no neighbour, the coordinates should be `-1 -1`.
 
 -1 ≤ `y2`, `y3` < `height`
 
-Allocated response time to first output line ≤ 1s.
+Alloted response time to first output line ≤ 1s.
 
 Response time between two output lines ≤ 100ms.

@@ -1,0 +1,25 @@
+name: Check against CodinGame
+
+on:
+  pull_request:
+    paths:
+      - "*_puzzles/**"
+      - "scripts/**"
+      - .github/workflows/check_against_codingame.yml
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install the project
+        run: uv sync --locked
+      - name: Compare the test cases and READMEs with the website
+        run: uv run python scripts/check_against_codingame.py
