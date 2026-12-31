@@ -10,3 +10,13 @@ dependencies = []
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+strict_parametrization_ids = true
+
+[tool.ruff.lint]
+extend-select = ["A", "ANN", "B", "D1", "E", "ERA", "F", "I", "N", "SIM", "UP", "W"]
+ignore = ["D103", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"test_*.py" = ["D102"]

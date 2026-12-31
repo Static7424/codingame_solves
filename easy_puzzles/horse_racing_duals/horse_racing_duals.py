@@ -1,26 +1,25 @@
-import sys
-import math
+"""Solve the CodinGame puzzle Horse-racing Duals."""
 
-def main(n: int, pis: list) -> int:
-    pis.sort()
-    d = pis[1] - pis[0]
-    
-    for i, h in enumerate(pis):
-        if (i == len(pis) - 1):
-            continue
-        else:
-            if (pis[i + 1] - pis[i] < d):
-                d = pis[i + 1] - pis[i]
 
-    return d
+def horse_racing_duals(*, horse_count: int, strengths: list[int]) -> int:
+    """Find the smallest difference in strength between any two horses."""
 
-# TO PRINT TO CONSOLE
+    sorted_strengths = sorted(strengths)
+    smallest_difference = sorted_strengths[1] - sorted_strengths[0]
 
-# pis = []
+    for i in range(horse_count - 1):
+        difference = sorted_strengths[i + 1] - sorted_strengths[i]
+        smallest_difference = min(smallest_difference, difference)
 
-# n = int(input())
-# for i in range(n):
-#     pis.append(int(input()))
+    return smallest_difference
 
-# result = main(n, pis)
-# print(result)
+
+def main() -> int:
+    horse_count = int(input())
+    strengths = [int(input()) for _ in range(horse_count)]
+    print(horse_racing_duals(horse_count=horse_count, strengths=strengths))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
