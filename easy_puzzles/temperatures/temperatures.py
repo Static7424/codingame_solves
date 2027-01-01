@@ -9,7 +9,7 @@ def temperatures(*, reading_count: int, readings: str) -> int:
 
     for reading in split_readings:
         temperature = int(reading)
-        if (abs(temperature) < abs(closest_to_zero)) or (abs(temperature) == abs(closest_to_zero) and temperature > 0 and closest_to_zero < 0):
+        if ((abs(temperature) < abs(closest_to_zero)) or (abs(temperature) == abs(closest_to_zero) and temperature > 0 and closest_to_zero < 0)):
             closest_to_zero = temperature
 
     return closest_to_zero
