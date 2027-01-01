@@ -124,6 +124,13 @@ def _matches_input(*, fields: dict, puzzle: str, site_input: str) -> bool:
         ]
     elif (puzzle == "horse_racing_duals"):
         values = [fields["horse_count"], *fields["strengths"]]
+    elif (puzzle == "mime_type"):
+        values = [
+            len(fields["associations"]),
+            len(fields["file_names"]),
+            *fields["associations"],
+            *fields["file_names"],
+        ]
     elif (puzzle == "onboarding"):
         # Each line after the first starts with a ship's name and each ship is shot once
         site_ships = [line.split()[0] for line in site_lines[1:]]
