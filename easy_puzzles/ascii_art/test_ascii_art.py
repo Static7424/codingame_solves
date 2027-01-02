@@ -19,7 +19,6 @@ class AsciiArtCase:
     width: int
 
 
-# Every case except the one with another ASCII representation uses this alphabet
 SMALL_ALPHABET = [
     " #  ##   ## ##  ### ###  ## # # ###  ## # # #   # # ###  #  ##   #  ##   ## ### # # # # # # # # # # ### ### ",
     "# # # # #   # # #   #   #   # #  #    # # # #   ### # # # # # # # # # # #    #  # # # # # # # # # #   #   # ",
