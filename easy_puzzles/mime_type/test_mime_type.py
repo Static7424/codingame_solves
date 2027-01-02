@@ -24,7 +24,6 @@ class MimeTypeCase:
     name: str
 
 
-# The first two lines are the number of associations and the number of file names
 LARGE_DATASET = __read_data(file_name="large_dataset_input.txt")
 LARGE_DATASET_FILES_START = 2 + int(LARGE_DATASET[0])
 MIME_TYPE_CASES = [
