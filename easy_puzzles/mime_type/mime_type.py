@@ -4,7 +4,10 @@
 def mime_type(*, associations: list[str], file_names: list[str]) -> list[str]:
 
     def _create_association_dict(*, associations: list[str]) -> dict[str, str]:
+        """Match each lowercase file extension to its MIME type."""
+
         association_dict = {}
+
         for association in associations:
             extension, mime_type = association.split(" ")
             association_dict[extension.lower()] = mime_type
