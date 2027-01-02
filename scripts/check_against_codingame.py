@@ -150,7 +150,7 @@ def _matches_input(*, fields: dict, puzzle: str, site_input: str) -> bool:
         turns = _play_descent(shots=fields["expected"], site_lines=site_lines)
         return turns == fields["turns"]
     elif (puzzle == "there_is_no_spoon_episode_1"):
-        if (fields["height"] != len(site_lines)) or (fields["width"] != len(site_lines[0])):
+        if ((fields["height"] != len(site_lines)) or (fields["width"] != len(site_lines[0]))):
             return False
         values = fields["lines"]
     elif (puzzle == "unary"):
