@@ -122,6 +122,13 @@ def _matches_input(*, fields: dict, puzzle: str, site_input: str) -> bool:
             fields["text"],
             *fields["provided_alphabet"],
         ]
+    elif (puzzle == "defibrillators"):
+        values = [
+            fields["longitude"],
+            fields["latitude"],
+            len(fields["defibrillator_lines"]),
+            *fields["defibrillator_lines"],
+        ]
     elif (puzzle == "horse_racing_duals"):
         values = [fields["horse_count"], *fields["strengths"]]
     elif (puzzle == "mime_type"):
