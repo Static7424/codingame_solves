@@ -17,7 +17,7 @@ def horse_racing_duals(*, horse_count: int, strengths: list[int]) -> int:
 def main() -> int:
     horse_count = int(input())
     strengths = [int(input()) for _ in range(horse_count)]
-    print(horse_racing_duals(horse_count=horse_count, strengths=strengths))
+    print(horse_racing_duals(horse_count = horse_count, strengths = strengths))
     return 0
 
 

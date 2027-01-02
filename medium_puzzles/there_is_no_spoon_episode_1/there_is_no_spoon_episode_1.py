@@ -51,7 +51,7 @@ def main() -> int:
     width = int(input())
     height = int(input())
     lines = [input() for _ in range(height)]
-    for line in there_is_no_spoon_episode_1(height=height, lines=lines, width=width):
+    for line in there_is_no_spoon_episode_1(height = height, lines = lines, width = width):
         print(line)
     return 0
 

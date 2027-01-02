@@ -35,7 +35,7 @@ def main() -> int:
     height = int(input())
     text = input()
     provided_alphabet = [input() for _ in range(height)]
-    for line in ascii_art(height=height, provided_alphabet=provided_alphabet, text=text, width=width):
+    for line in ascii_art(height = height, provided_alphabet = provided_alphabet, text = text, width = width):
         print(line)
     return 0
 

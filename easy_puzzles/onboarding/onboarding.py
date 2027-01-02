@@ -17,7 +17,12 @@ def main() -> int:
         dist_1 = int(input())
         enemy_2 = input()
         dist_2 = int(input())
-        print(onboarding(dist_1=dist_1, dist_2=dist_2, enemy_1=enemy_1, enemy_2=enemy_2))
+        print(onboarding(
+            dist_1 = dist_1,
+            dist_2 = dist_2,
+            enemy_1 = enemy_1,
+            enemy_2 = enemy_2,
+        ))
 
 
 if __name__ == "__main__":
