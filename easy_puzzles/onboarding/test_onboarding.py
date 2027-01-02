@@ -7,7 +7,7 @@ import pytest
 from onboarding import onboarding
 
 
-@dataclass(frozen=True)
+@dataclass(frozen = True)
 class OnboardingCase:
     """The turns of one game as (enemy_1, dist_1, enemy_2, dist_2) and the enemy to shoot in each."""
 
@@ -18,7 +18,7 @@ class OnboardingCase:
 
 ONBOARDING_CASES = [
     OnboardingCase(
-        expected=[
+        expected = [
             "Rock",
             "HotDroid",
             "Bolt",
@@ -35,8 +35,8 @@ ONBOARDING_CASES = [
             "Hitbot",
             "DangerDart",
         ],
-        name="Imminent danger",
-        turns=[
+        name = "Imminent danger",
+        turns = [
             ("Nobody", 9999, "Rock", 70),
             ("Nobody", 9999, "HotDroid", 70),
             ("HardHat", 70, "Bolt", 70),
@@ -60,10 +60,15 @@ ONBOARDING_CASES = [
 class TestOnboarding:
     """Tests for onboarding."""
 
-    @pytest.mark.parametrize("case", argvalues=ONBOARDING_CASES, ids=[case.name for case in ONBOARDING_CASES])
+    @pytest.mark.parametrize("case", argvalues = ONBOARDING_CASES, ids = [case.name for case in ONBOARDING_CASES])
     def test_matches_expected(self, case: OnboardingCase) -> None:
         output = [
-            onboarding(dist_1=dist_1, dist_2=dist_2, enemy_1=enemy_1, enemy_2=enemy_2)
+            onboarding(
+                dist_1 = dist_1,
+                dist_2 = dist_2,
+                enemy_1 = enemy_1,
+                enemy_2 = enemy_2,
+            )
             for enemy_1, dist_1, enemy_2, dist_2 in case.turns
         ]
         assert output == case.expected

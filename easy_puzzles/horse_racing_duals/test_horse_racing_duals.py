@@ -15,7 +15,7 @@ def __read_many_horses() -> list[int]:
     return [int(line) for line in path.read_text().splitlines()]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen = True)
 class HorseRacingDualsCase:
     """The strengths of some horses and the smallest difference between two of them."""
 
@@ -28,22 +28,22 @@ class HorseRacingDualsCase:
 MANY_HORSES = __read_many_horses()
 HORSE_RACING_DUALS_CASES = [
     HorseRacingDualsCase(
-        expected=1,
-        horse_count=3,
-        name="Simple case",
-        strengths=[5, 8, 9],
+        expected = 1,
+        horse_count = 3,
+        name = "Simple case",
+        strengths = [5, 8, 9],
     ),
     HorseRacingDualsCase(
-        expected=1,
-        horse_count=10,
-        name="Horses in any order",
-        strengths=[5, 15, 17, 3, 8, 11, 28, 6, 55, 7],
+        expected = 1,
+        horse_count = 10,
+        name = "Horses in any order",
+        strengths = [5, 15, 17, 3, 8, 11, 28, 6, 55, 7],
     ),
     HorseRacingDualsCase(
-        expected=47,
-        horse_count=MANY_HORSES[0],
-        name="Many horses",
-        strengths=MANY_HORSES[1:],
+        expected = 47,
+        horse_count = MANY_HORSES[0],
+        name = "Many horses",
+        strengths = MANY_HORSES[1:],
     ),
 ]
 
@@ -51,9 +51,9 @@ HORSE_RACING_DUALS_CASES = [
 class TestHorseRacingDuals:
     """Tests for horse_racing_duals."""
 
-    @pytest.mark.parametrize("case", argvalues=HORSE_RACING_DUALS_CASES, ids=[case.name for case in HORSE_RACING_DUALS_CASES])
+    @pytest.mark.parametrize("case", argvalues = HORSE_RACING_DUALS_CASES, ids = [case.name for case in HORSE_RACING_DUALS_CASES])
     def test_matches_expected(self, case: HorseRacingDualsCase) -> None:
         assert horse_racing_duals(
-            horse_count=case.horse_count,
-            strengths=case.strengths,
+            horse_count = case.horse_count,
+            strengths = case.strengths,
         ) == case.expected

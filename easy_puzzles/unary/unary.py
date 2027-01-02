@@ -28,7 +28,7 @@ def unary(*, message: str) -> str:
 
 def main() -> int:
     message = input()
-    print(unary(message=message))
+    print(unary(message = message))
     return 0
 
 

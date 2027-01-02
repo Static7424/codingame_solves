@@ -30,7 +30,7 @@ def main() -> int:
         # Each turn starts with the number of turns left, which the solution does not need
         input()
         move_direction, thor_x, thor_y = power_of_thor_episode_1(
-            light_x=light_x, light_y=light_y, thor_x=thor_x, thor_y=thor_y)
+            light_x = light_x, light_y = light_y, thor_x = thor_x, thor_y = thor_y)
         print(move_direction)
 
 

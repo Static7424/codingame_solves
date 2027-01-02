@@ -18,7 +18,7 @@ def temperatures(*, reading_count: int, readings: str) -> int:
 def main() -> int:
     reading_count = int(input())
     readings = input()
-    print(temperatures(reading_count=reading_count, readings=readings))
+    print(temperatures(reading_count = reading_count, readings = readings))
     return 0
 
 

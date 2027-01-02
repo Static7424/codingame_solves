@@ -10,7 +10,7 @@ def mime_type(*, associations: list[str], file_names: list[str]) -> list[str]:
             association_dict[extension.lower()] = mime_type
         return association_dict
 
-    association_dict = _create_association_dict(associations=associations)
+    association_dict = _create_association_dict(associations = associations)
     mime_types = []
     unknown_mime_type = "UNKNOWN"
 
@@ -30,7 +30,7 @@ def main() -> int:
     associations = [input() for _ in range(association_count)]
     file_names = [input() for _ in range(file_count)]
 
-    for line in mime_type(associations=associations, file_names=file_names):
+    for line in mime_type(associations = associations, file_names = file_names):
         print(line)
 
     return 0

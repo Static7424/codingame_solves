@@ -22,7 +22,7 @@ class CodinGameError(Exception):
     """CodinGame could not be reached or answered in an unexpected way."""
 
 
-@dataclass(frozen=True)
+@dataclass(frozen = True)
 class SiteCase:
     """One test case as CodinGame serves it, where a game-loop puzzle has no output."""
 
@@ -31,7 +31,7 @@ class SiteCase:
     output_text: str
 
 
-@dataclass(frozen=True)
+@dataclass(frozen = True)
 class SitePuzzle:
     """One puzzle's test cases and its description in HTML."""
 
@@ -42,16 +42,16 @@ class SitePuzzle:
 def _check_puzzle(*, folder: Path) -> list[str]:
     """Compare one puzzle folder with the website."""
 
-    site_puzzle = _fetch_puzzle(puzzle=folder.name)
+    site_puzzle = _fetch_puzzle(puzzle = folder.name)
     problems = [
         *check_cases(
-            cases=_load_cases(folder=folder),
-            puzzle=folder.name,
-            site_cases=site_puzzle.cases,
+            cases = _load_cases(folder = folder),
+            puzzle = folder.name,
+            site_cases = site_puzzle.cases,
         ),
         *check_readme(
-            readme=(folder / "README.md").read_text(),
-            statement=site_puzzle.statement,
+            readme = (folder / "README.md").read_text(),
+            statement = site_puzzle.statement,
         ),
     ]
     return [f"{folder.name}: {problem}" for problem in problems]
@@ -61,7 +61,7 @@ def _download(*, request: urllib.request.Request) -> str:
     """Send a request and return the text of the response."""
 
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        with urllib.request.urlopen(request, timeout = TIMEOUT_SECONDS) as response:
             return response.read().decode()
     except OSError as error:
         raise CodinGameError(
@@ -73,25 +73,25 @@ def _fetch_puzzle(*, puzzle: str) -> SitePuzzle:
 
     try:
         session = _post(
-            body=[None, puzzle.replace("_", "-"), False],
-            service="Puzzle/generateSessionFromPuzzlePrettyId",
+            body = [None, puzzle.replace("_", "-"), False],
+            service = "Puzzle/generateSessionFromPuzzlePrettyId",
         )
         test_session = _post(
-            body=[session["handle"]],
-            service="TestSession/startTestSession",
+            body = [session["handle"]],
+            service = "TestSession/startTestSession",
         )
         question = test_session["currentQuestion"]["question"]
         cases = [
             SiteCase(
-                input_text=_download(request=urllib.request.Request(
+                input_text = _download(request = urllib.request.Request(
                     f"{FILE_URL}{case['inputBinaryId']}")),
-                name=case["label"],
-                output_text=_download(request=urllib.request.Request(
+                name = case["label"],
+                output_text = _download(request = urllib.request.Request(
                     f"{FILE_URL}{case['outputBinaryId']}")),
             )
             for case in question["testCases"]
         ]
-        return SitePuzzle(cases=cases, statement=question["statement"])
+        return SitePuzzle(cases = cases, statement = question["statement"])
     except (KeyError, TypeError, ValueError) as error:
         raise CodinGameError(
             f"CodinGame's answer for {puzzle!r} has changed: {error!r}") from error
@@ -154,7 +154,7 @@ def _matches_input(*, fields: dict, puzzle: str, site_input: str) -> bool:
     elif (puzzle == "temperatures"):
         values = [fields["reading_count"], fields["readings"]]
     elif (puzzle == "the_descent"):
-        turns = _play_descent(shots=fields["expected"], site_lines=site_lines)
+        turns = _play_descent(shots = fields["expected"], site_lines = site_lines)
         return turns == fields["turns"]
     elif (puzzle == "there_is_no_spoon_episode_1"):
         if ((fields["height"] != len(site_lines)) or (fields["width"] != len(site_lines[0]))):
@@ -166,7 +166,7 @@ def _matches_input(*, fields: dict, puzzle: str, site_input: str) -> bool:
         raise NotImplementedError(
             f"Add the input layout of {puzzle!r} to _matches_input")
 
-    return _join_lines(values=values) == site_input.rstrip("\n")
+    return _join_lines(values = values) == site_input.rstrip("\n")
 
 
 def _play_descent(*, shots: list[int], site_lines: list[str]) -> list[list[int]]:
@@ -188,10 +188,10 @@ def _post(*, body: list, service: str) -> dict:
 
     request = urllib.request.Request(
         f"{SERVICES_URL}{service}",
-        data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json"},
+        data = json.dumps(body).encode(),
+        headers = {"Content-Type": "application/json"},
     )
-    return json.loads(_download(request=request))
+    return json.loads(_download(request = request))
 
 
 def _split_words(*, text: str) -> list[str]:
@@ -203,7 +203,7 @@ def _split_words(*, text: str) -> list[str]:
 def _strip_html(*, statement: str) -> str:
     """Turn a description into plain text, leaving out the comments the website does not show."""
 
-    visible = re.sub(r"<!--.*?-->", "", statement, flags=re.DOTALL)
+    visible = re.sub(r"<!--.*?-->", "", statement, flags = re.DOTALL)
     separated = re.sub(r"</?(br|div|h\d|li|p|pre|td|tr|ul)\b[^>]*>", "\n", visible)
     return html.unescape(re.sub(r"<[^>]+>", "", separated))
 
@@ -226,13 +226,13 @@ def check_cases(*, cases: list, puzzle: str, site_cases: list[SiteCase]) -> list
 
     problems = []
 
-    for case, site_case in zip(cases, site_cases, strict=True):
-        if not (_matches_input(fields=vars(case), puzzle=puzzle, site_input=site_case.input_text)):
+    for case, site_case in zip(cases, site_cases, strict = True):
+        if not (_matches_input(fields = vars(case), puzzle = puzzle, site_input = site_case.input_text)):
             problems.append(f"the input of {case.name!r} differs")
         expected = case.expected if (isinstance(case.expected, list)) else [
             case.expected]
         site_output = site_case.output_text.rstrip("\n")
-        if (site_output and _join_lines(values=expected) != site_output):
+        if (site_output and _join_lines(values = expected) != site_output):
             problems.append(f"the expected output of {case.name!r} differs")
 
     return problems
@@ -241,9 +241,9 @@ def check_cases(*, cases: list, puzzle: str, site_cases: list[SiteCase]) -> list
 def check_readme(*, readme: str, statement: str) -> list[str]:
     """List every wording difference between a README and the website's description."""
 
-    words = _split_words(text=_strip_markdown(readme=readme))
-    site_words = _split_words(text=_strip_html(statement=statement))
-    matcher = SequenceMatcher(a=words, autojunk=False, b=site_words)
+    words = _split_words(text = _strip_markdown(readme = readme))
+    site_words = _split_words(text = _strip_html(statement = statement))
+    matcher = SequenceMatcher(a = words, autojunk = False, b = site_words)
     problems = []
 
     for operation, start, end, site_start, site_end in matcher.get_opcodes():
@@ -261,11 +261,11 @@ def main() -> int:
     folders = sorted(path.parent for path in REPO_ROOT.glob("*_puzzles/*/README.md"))
 
     try:
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            checks = [pool.submit(_check_puzzle, folder=folder) for folder in folders]
+        with ThreadPoolExecutor(max_workers = 4) as pool:
+            checks = [pool.submit(_check_puzzle, folder = folder) for folder in folders]
             problems = [problem for check in checks for problem in check.result()]
     except CodinGameError as error:
-        print(f"Could not check the puzzles. {error}", file=sys.stderr)
+        print(f"Could not check the puzzles. {error}", file = sys.stderr)
         return 2
 
     for problem in problems:

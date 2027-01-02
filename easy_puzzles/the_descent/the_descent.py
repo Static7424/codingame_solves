@@ -17,7 +17,7 @@ def main() -> int:
     # CodinGame stops the program when the game ends
     while (True):
         mountains = [int(input()) for _ in range(8)]
-        print(the_descent(mountains=mountains))
+        print(the_descent(mountains = mountains))
 
 
 if __name__ == "__main__":

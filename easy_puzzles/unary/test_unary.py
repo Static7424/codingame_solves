@@ -7,7 +7,7 @@ import pytest
 from unary import unary
 
 
-@dataclass(frozen=True)
+@dataclass(frozen = True)
 class UnaryCase:
     """One message and its unary encoding."""
 
@@ -18,24 +18,24 @@ class UnaryCase:
 
 UNARY_CASES = [
     UnaryCase(
-        expected="0 0 00 0000 0 00",
-        message="C",
-        name="Character C",
+        expected = "0 0 00 0000 0 00",
+        message = "C",
+        name = "Character C",
     ),
     UnaryCase(
-        expected="0 0 00 0000 0 000 00 0000 0 00",
-        message="CC",
-        name="Message CC",
+        expected = "0 0 00 0000 0 000 00 0000 0 00",
+        message = "CC",
+        name = "Message CC",
     ),
     UnaryCase(
-        expected="00 0 0 0 00 00 0 0 00 0 0 0",
-        message="%",
-        name="Character %",
+        expected = "00 0 0 0 00 00 0 0 00 0 0 0",
+        message = "%",
+        name = "Character %",
     ),
     UnaryCase(
-        expected="0 0 00 0000 0 0000 00 0 0 0 00 000 0 000 00 0 0 0 00 0 0 000 00 000 0 0000 00 0 0 0 00 0 0 00 00 0 0 0 00 00000 0 0 00 00 0 000 00 0 0 00 00 0 0 0000000 00 00 0 0 00 0 0 000 00 00 0 0 00 0 0 00 00 0 0 0 00 00 0 0000 00 00 0 00 00 0 0 0 00 00 0 000 00 0 0 0 00 00000 0 00 00 0 0 0 00 0 0 0000 00 00 0 0 00 0 0 00000 00 00 0 000 00 000 0 0 00 0 0 00 00 0 0 000000 00 0000 0 0000 00 00 0 0 00 0 0 00 00 00 0 0 00 000 0 0 00 00000 0 00 00 0 0 0 00 000 0 00 00 0000 0 0000 00 00 0 00 00 0 0 0 00 000000 0 00 00 00 0 0 00 00 0 0 00 00000 0 00 00 0 0 0 00 0 0 0000 00 00 0 0 00 0 0 00000 00 00 0 0000 00 00 0 00 00 0 0 000 00 0 0 0 00 00 0 0 00 000000 0 00 00 00000 0 0 00 00000 0 00 00 0000 0 000 00 0 0 000 00 0 0 00 00 00 0 0 00 000 0 0 00 00000 0 000 00 0 0 00000 00 0 0 0 00 000 0 00 00 0 0 0 00 00 0 0000 00 0 0 0 00 00 0 00 00 00 0 0 00 0 0 0 00 0 0 0 00 00000 0 000 00 00 0 00000 00 0000 0 00 00 0000 0 000 00 000 0 0000 00 00 0 0 00 0 0 0 00 0 0 0 00 0 0 000 00 0",
-        message="Chuck Norris' keyboard has 2 keys: 0 and white space.",
-        name="Message from Chuck Norris",
+        expected = "0 0 00 0000 0 0000 00 0 0 0 00 000 0 000 00 0 0 0 00 0 0 000 00 000 0 0000 00 0 0 0 00 0 0 00 00 0 0 0 00 00000 0 0 00 00 0 000 00 0 0 00 00 0 0 0000000 00 00 0 0 00 0 0 000 00 00 0 0 00 0 0 00 00 0 0 0 00 00 0 0000 00 00 0 00 00 0 0 0 00 00 0 000 00 0 0 0 00 00000 0 00 00 0 0 0 00 0 0 0000 00 00 0 0 00 0 0 00000 00 00 0 000 00 000 0 0 00 0 0 00 00 0 0 000000 00 0000 0 0000 00 00 0 0 00 0 0 00 00 00 0 0 00 000 0 0 00 00000 0 00 00 0 0 0 00 000 0 00 00 0000 0 0000 00 00 0 00 00 0 0 0 00 000000 0 00 00 00 0 0 00 00 0 0 00 00000 0 00 00 0 0 0 00 0 0 0000 00 00 0 0 00 0 0 00000 00 00 0 0000 00 00 0 00 00 0 0 000 00 0 0 0 00 00 0 0 00 000000 0 00 00 00000 0 0 00 00000 0 00 00 0000 0 000 00 0 0 000 00 0 0 00 00 00 0 0 00 000 0 0 00 00000 0 000 00 0 0 00000 00 0 0 0 00 000 0 00 00 0 0 0 00 00 0 0000 00 0 0 0 00 00 0 00 00 00 0 0 00 0 0 0 00 0 0 0 00 00000 0 000 00 00 0 00000 00 0000 0 00 00 0000 0 000 00 000 0 0000 00 00 0 0 00 0 0 0 00 0 0 0 00 0 0 000 00 0",
+        message = "Chuck Norris' keyboard has 2 keys: 0 and white space.",
+        name = "Message from Chuck Norris",
     ),
 ]
 
@@ -43,6 +43,6 @@ UNARY_CASES = [
 class TestUnary:
     """Tests for unary."""
 
-    @pytest.mark.parametrize("case", argvalues=UNARY_CASES, ids=[case.name for case in UNARY_CASES])
+    @pytest.mark.parametrize("case", argvalues = UNARY_CASES, ids = [case.name for case in UNARY_CASES])
     def test_matches_expected(self, case: UnaryCase) -> None:
-        assert unary(message=case.message) == case.expected
+        assert unary(message = case.message) == case.expected
